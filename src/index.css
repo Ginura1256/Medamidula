@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-forest-50: rgba(26, 47, 35, 0.05);
+  --color-forest-100: rgba(26, 47, 35, 0.1);
+  --color-forest-200: #ced9cf;
+  --color-forest-300: #a9bea9;
+  --color-forest-400: #8da48d;
+  --color-forest-500: #8da48d;
+  --color-forest-600: #2c4a3a;
+  --color-forest-700: #2c4a3a;
+  --color-forest-800: #1a2f23;
+  --color-forest-900: #1a2f23;
+  --color-forest-950: #1a2f23;
+
+  --color-sage-50: rgba(141, 164, 141, 0.1);
+  --color-sage-100: rgba(141, 164, 141, 0.2);
+  --color-sage-200: #ced9cf;
+  --color-sage-300: #a9bea9;
+  --color-sage-400: #8da48d;
+  --color-sage-500: #8da48d;
+  --color-sage-600: #2c4a3a;
+  --color-sage-700: #1a2f23;
+  --color-sage-800: #1a2f23;
+  --color-sage-900: #1a2f23;
+
+  --color-stone-50: #ffffff;
+  --color-stone-100: #f2f2f0;
+  --color-stone-200: rgba(26, 47, 35, 0.05);
+  --color-stone-300: rgba(26, 47, 35, 0.1);
+  --color-stone-400: #b5b5aa;
+  --color-stone-500: #939385;
+  --color-stone-600: rgba(26, 47, 35, 0.7);
+  --color-stone-700: rgba(26, 47, 35, 0.85);
+  --color-stone-850: #1a2f23;
+  --color-stone-900: #1a2f23;
+
+  --color-wood-50: #faf0e5;
+  --color-wood-100: #faf0e5;
+  --color-wood-200: #f1dbcd;
+  --color-wood-300: #e2beaf;
+  --color-wood-400: #cf9c82;
+  --color-wood-500: #967259;
+  --color-wood-600: #967259;
+  --color-wood-700: #7c422c;
+  --color-wood-800: #643525;
+  --color-wood-950: #1a2f23;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom fade up transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
