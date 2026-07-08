@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Palette, Layers, Calendar, ChevronRight, Check, X, Shield, Star, Leaf } from 'lucide-react';
+import { Palette, Layers, Calendar, ChevronRight, Check, X, Shield, Star, Leaf, Hammer, Droplets, Flower2 } from 'lucide-react';
 import { ServiceItem } from '../types';
 
 export default function Services() {
@@ -8,58 +8,75 @@ export default function Services() {
 
   const services: ServiceItem[] = [
     {
-      id: 'design',
-      title: 'Custom Garden Design',
-      description: 'Elegantly engineered horticultural plans custom tailored to your home’s native soil, privacy needs, shade profile, and family lifestyle.',
-      iconName: 'Palette',
-      longDescription: 'Our signature Bespoke Garden Design is a comprehensive service that merges artistic vision with scientific horticulture. We examine your property’s soil composition, microclimate conditions, drainage paths, and architectural style to devise custom planting maps, stone structures, and cohesive botanical combinations.',
+      id: 'hardscaping-art',
+      title: 'Hardscaping & Art',
+      description: 'Custom concrete planters, pebble work, and architectural wall installations.',
+      iconName: 'Hammer',
+      longDescription: 'Our stonemasonry and construction artists build durable features that anchor your landscape. From hand-poured custom concrete planters and mosaic pebble walkways to raw architectural accent walls, we balance durability with breathtaking organic design.',
       features: [
-        'Personalised botanical & native plant selection',
-        'Custom hardscaping (timber, flagstone, gravel layout)',
-        'Earthy native micro-climate zoning',
-        'Detailed planting calendars & spatial guides',
-        'Rainwater harvesting & drainage optimization'
+        'Bespoke hand-poured concrete planters',
+        'Intricate hand-laid stone & pebble mosaics',
+        'Architectural retaining & feature walls',
+        'Sustainably sourced slate & timber accents',
+        'Precision slope grading & structural drainage'
       ],
       imageSrc: 'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=600&q=80'
     },
     {
-      id: '3d-render',
-      title: '3D Architectural Landscape Visualization',
-      description: 'Stunning scale renderings, accurate solar casting projections, and realistic video flythroughs before any stone is laid.',
-      iconName: 'Layers',
-      longDescription: 'Never guess how your garden will mature. Using state-of-the-art 3D landscape rendering technology, we create high-definition, physics-accurate architectural replicas of your structural layout. This allows you to witness the visual hierarchy, test various wood types, and preview seasonal growth in a sandbox environment.',
+      id: 'water-features',
+      title: 'Water Features',
+      description: 'Bespoke artificial waterfalls designed for sensory tranquility.',
+      iconName: 'Droplets',
+      longDescription: 'Transform your outdoor space into an auditory sanctuary. We design and install custom biological waterfalls, recirculating streams, and modern sheet water cascades. Every system is custom engineered to create perfect acoustics, masking noise while promoting local wildlife.',
       features: [
-        'To-scale 3D models with true architectural contours',
-        'Accurate solar casting (shading at morning, midday, afternoon)',
-        'Material selector tests (slate, limestone, cedar timber)',
-        'Proportional tree maturity forecast models',
-        '4K cinematic video walkthrough packages'
+        'Custom stone waterfall design & engineering',
+        'Bio-filtration ecosystems with self-cleaning pumps',
+        'Acoustic optimization for traffic noise masking',
+        'Low-voltage LED aquatic uplighting',
+        'Safe, child-friendly pondless reservoir designs'
       ],
-      imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'
+      imageSrc: 'https://images.unsplash.com/photo-1552083375-1447ce886485?auto=format&fit=crop&w=600&q=80'
     },
     {
-      id: 'maintenance',
-      title: 'Complete Garden Maintenance',
-      description: 'Elite, detailed seasonal stewardship of your green investment. Keep hedges sharp, lawn rich, and flowers thriving all year.',
+      id: 'botanical-vertical',
+      title: 'Botanical & Vertical Gardens',
+      description: 'Vibrant flower gardens, softscaping, and space-saving living walls.',
+      iconName: 'Flower2',
+      longDescription: 'Incorporate lush vertical dimensions and rich bio-diversity into compact spaces. We specialize in designing living vertical walls with integrated drip irrigation, vibrant seasonal flower beds, and custom softscaping that thrives in your local soil and light profile.',
+      features: [
+        'Space-saving living vertical green walls',
+        'Automated micro-drip irrigation systems',
+        'Curated seasonal flower rotations',
+        'Native plant selection for minimal watering',
+        'Pollinator-friendly botanical habitats'
+      ],
+      imageSrc: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      id: 'sanctuary-maintenance',
+      title: 'Sanctuary Maintenance',
+      description: 'Premium, ongoing landscape care and curation.',
       iconName: 'Calendar',
-      longDescription: 'A gorgeous garden is a living, breathing artwork that matures. Our maintenance programs are led by experienced horticultural technicians (not just leaf-blowers). We look after high-precision shrub shaping, organic soil mineral infusions, premium automatic irrigation calibration, and deep seasonal winterizations.',
+      longDescription: 'Protect and enhance your green investment with elite, ongoing horticultural stewardship. Led by professional botanists, our services go beyond basic mowing to include organic soil mineralization, precision hedge sculpting, smart irrigation calibration, and winterizations.',
       features: [
         'Precision topiary & ornamental hedge shaping',
-        'Organic mineral soil balancing & compost feeding',
-        'Smart irrigation system tuning & winter care',
-        'Eco-friendly deep mulch & soil structure shielding',
-        'Lawn aeration & organic top-tier turf health care'
+        'Organic compost feeding & soil mineral balancing',
+        'Smart irrigation system tuning & weather adjustments',
+        'Mulching & seasonal winterization care',
+        'Continuous garden health diagnostics & pruning'
       ],
-      imageSrc: 'https://images.unsplash.com/photo-1534710961226-440cf4b430e2?auto=format&fit=crop&w=600&q=80'
+      imageSrc: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?auto=format&fit=crop&w=600&q=80'
     }
   ];
 
   const getIconComponent = (iconName: string) => {
     switch (iconName) {
-      case 'Palette':
-        return <Palette className="w-5 h-5 text-forest-900" />;
-      case 'Layers':
-        return <Layers className="w-5 h-5 text-forest-900" />;
+      case 'Hammer':
+        return <Hammer className="w-5 h-5 text-forest-900" />;
+      case 'Droplets':
+        return <Droplets className="w-5 h-5 text-forest-900" />;
+      case 'Flower2':
+        return <Flower2 className="w-5 h-5 text-forest-900" />;
       case 'Calendar':
         return <Calendar className="w-5 h-5 text-forest-900" />;
       default:
@@ -86,8 +103,8 @@ export default function Services() {
           </p>
         </div>
 
-        {/* 3-Column Services Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 2x2 Services Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {services.map((service, idx) => (
             <motion.div
               key={service.id}
