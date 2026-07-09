@@ -1,52 +1,37 @@
-name: Deploy to GitHub Pages
+name: Deploy Backend to AWS EC2
 
 on:
   push:
-    branches:
-      - main
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+    branches: [ main ] # Triggers the pipeline only on pushes to main
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+    - name: Checkout Repository Code
+      uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        run: npm run build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload build artifacts
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    - name: Execute Remote SSH Commands to Deploy
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
+        port: 22
+        script: |
+          echo "--- Connected to AWS Server ---"
+          
+          # Navigate to your backend directory (Update this path to your actual project folder!)
+          cd ~/medamidula-backend
+          
+          # Fetch and pull the newest changes from GitHub
+          git pull origin main
+          
+          # Install any new dependencies dynamically
+          npm install --production
+          
+          # Reload the server seamlessly without downtime using PM2
+          pm2 reload all || pm2 start server.js --name "medamidula-api"
+          
+          echo "--- Deployment Successfully Complete! ---"
